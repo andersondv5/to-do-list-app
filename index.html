@@ -4,17 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>To-Do List App | Web II</title>
-  <!-- Tailwind CSS (CDN) e Font Awesome -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <!-- Arquivo CSS personalizado -->
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-[#f4f5f7] flex items-center justify-center min-h-screen p-5 md:p-8">
 
   <div class="w-full max-w-3xl mx-auto trello-card overflow-hidden border border-gray-100">
     
-    <!-- Cabeçalho -->
+    <!-- Header -->
     <div class="px-6 md:px-8 pt-7 pb-2 border-b border-gray-100">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
         <div>
@@ -27,14 +26,12 @@
             Equipe: Anderson, Dimitri, Rafael
           </p>
         </div>
-        <!-- Disciplina: Web II -->
         <div class="text-xs text-gray-400 bg-gray-50 px-3 py-1 rounded-full inline-flex items-center gap-1 w-fit">
           <i class="fas fa-code text-[10px]"></i> Web II
         </div>
       </div>
     </div>
 
-    <!-- Área de adicionar tarefa -->
     <div class="px-6 md:px-8 pt-5 pb-2">
       <div class="flex items-center gap-3 bg-white border border-gray-200 rounded-xl shadow-sm focus-within:ring-2 focus-within:ring-blue-200 focus-within:border-blue-400 transition-all pl-4 pr-1 py-1">
         <input type="text" id="newTaskInput" placeholder="Escreva um novo item... Ex: Revisar mochila" class="flex-1 py-3 text-[16px] text-gray-800 outline-none placeholder:text-gray-400 bg-transparent">
@@ -44,7 +41,6 @@
       </div>
     </div>
 
-    <!-- Filtros -->
     <div class="px-6 md:px-8 pt-3 pb-1">
       <div class="flex gap-2 bg-gray-50/80 p-1 rounded-xl w-full md:w-auto">
         <button data-filter="all" class="filter-btn flex-1 md:flex-none md:px-5 py-2 rounded-lg text-sm font-medium transition-all text-gray-700">📋 Todos</button>
@@ -53,7 +49,6 @@
       </div>
     </div>
 
-    <!-- Lista de tarefas -->
     <div class="px-6 md:px-8 pt-3 pb-6">
       <div class="bg-gray-50/40 rounded-xl overflow-hidden">
         <div class="tasks-scroll overflow-y-auto" id="tasksContainer" style="max-height: 480px;">
@@ -64,7 +59,6 @@
       </div>
     </div>
 
-    <!-- Rodapé -->
     <div class="border-t border-gray-100 bg-white px-6 md:px-8 py-4 flex flex-wrap justify-between items-center text-xs text-gray-500">
       <span id="pendingCount" class="font-medium">0 pendentes</span>
       <span class="flex items-center gap-2"><i class="fas fa-trash-alt text-gray-300 text-[11px]"></i> clique no ícone para excluir</span>

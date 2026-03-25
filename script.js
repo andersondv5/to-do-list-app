@@ -11,9 +11,9 @@ const pendingCountSpan = document.getElementById('pendingCount');
 // ---------- DADOS INICIAIS ----------
 function getDefaultTasks() {
   const defaultItems = [
-    "Protetor solar", "Botas", "Bússola", "Lanches", "Mapa",
-    "Lanterna", "Kit de primeiros socorros", "Garrafa de água",
-    "Álcool gel", "Saco de dormir"
+    "Andar de Bike", "Tocar violão", "Atividade Web II", "Lanchar",
+    "Treino de perna", "Gravar música nova", "Salvar gatinho na árvore",
+    "Apagar incêncio"
   ];
   const completedMap = {
     "Lanches": true,
