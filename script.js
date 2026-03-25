@@ -1,5 +1,5 @@
 const STORAGE_KEY = 'todolist_app_equipe';
-let tasks = [];            // { id, text, completed }
+let tasks = [];
 let currentFilter = 'all';
 
 // DOM elements
@@ -8,7 +8,27 @@ const newTaskInput = document.getElementById('newTaskInput');
 const addBtn = document.getElementById('addTaskBtn');
 const pendingCountSpan = document.getElementById('pendingCount');
 
-
+// ---------- DADOS INICIAIS ----------
+function getDefaultTasks() {
+  const defaultItems = [
+    "Protetor solar", "Botas", "Bússola", "Lanches", "Mapa",
+    "Lanterna", "Kit de primeiros socorros", "Garrafa de água",
+    "Álcool gel", "Saco de dormir"
+  ];
+  const completedMap = {
+    "Lanches": true,
+    "Kit de primeiros socorros": true,
+    "Garrafa de água": true,
+    "Álcool gel": true,
+    "Saco de dormir": true
+  };
+  const base = Date.now();
+  return defaultItems.map((text, idx) => ({
+    id: base + idx + Math.floor(Math.random() * 100000),
+    text: text,
+    completed: completedMap[text] || false
+  }));
+}
 
 // ---------- LOCALSTORAGE ----------
 function loadTasksFromStorage() {
@@ -35,14 +55,12 @@ function updatePendingCount() {
   pendingCountSpan.innerText = `${pending} ${pending === 1 ? 'pendente' : 'pendentes'}`;
 }
 
-// RENDER (estilo trello/notas) 
 function renderTasks() {
   let filtered = [];
   if (currentFilter === 'all') filtered = [...tasks];
   else if (currentFilter === 'pending') filtered = tasks.filter(t => !t.completed);
   else filtered = tasks.filter(t => t.completed);
 
-  // limpar container
   while (tasksContainer.firstChild) tasksContainer.removeChild(tasksContainer.firstChild);
 
   if (filtered.length === 0) {
@@ -58,12 +76,10 @@ function renderTasks() {
     return;
   }
 
-  // criar cada item
   filtered.forEach(task => {
     const row = document.createElement('div');
     row.className = "task-row flex items-start gap-3 py-3 px-4 border-b border-gray-100 transition-all group hover:bg-white";
 
-    // botão circular (check) com azul primário
     const circleBtn = document.createElement('button');
     circleBtn.className = `check-circle w-6 h-6 rounded-full flex items-center justify-center transition-all mt-0.5 focus:outline-none ${
       task.completed 
@@ -82,12 +98,10 @@ function renderTasks() {
       circleBtn.appendChild(span);
     }
 
-    // texto da tarefa
     const textSpan = document.createElement('span');
     textSpan.className = `flex-1 text-[15px] leading-relaxed task-text ${task.completed ? 'line-through text-gray-400' : 'text-gray-800 font-normal'}`;
     textSpan.innerText = task.text;
 
-    // botão excluir
     const deleteBtn = document.createElement('button');
     deleteBtn.className = "text-gray-400 hover:text-blue-600 transition-all p-1 rounded-full opacity-60 group-hover:opacity-100 focus:outline-none";
     deleteBtn.setAttribute('aria-label', 'Excluir tarefa');
@@ -99,7 +113,6 @@ function renderTasks() {
     row.appendChild(textSpan);
     row.appendChild(deleteBtn);
 
-    // eventos
     circleBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       toggleComplete(task.id);
@@ -129,7 +142,6 @@ function deleteTask(id) {
   renderTasks();
 }
 
-// Adicionar nova tarefa
 function addNewTask() {
   const raw = newTaskInput.value.trim();
   if (raw === "") {
@@ -144,13 +156,11 @@ function addNewTask() {
   tasks.push(newItem);
   saveTasksToStorage();
   newTaskInput.value = "";
-  // se o filtro atual é "completed", mudar para "all" para exibir a nova pendente
   if (currentFilter === 'completed') {
     currentFilter = 'all';
     highlightActiveFilter('all');
   }
   renderTasks();
-  // rolagem suave para o final
   setTimeout(() => {
     if (tasksContainer.lastChild) {
       tasksContainer.lastChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -158,7 +168,6 @@ function addNewTask() {
   }, 50);
 }
 
-// Filtros
 function setFilter(value) {
   currentFilter = value;
   renderTasks();
@@ -179,7 +188,6 @@ function highlightActiveFilter(active) {
   });
 }
 
-// bindings
 function bindEvents() {
   addBtn.addEventListener('click', addNewTask);
   newTaskInput.addEventListener('keypress', (e) => {
@@ -195,7 +203,6 @@ function bindEvents() {
   });
 }
 
-// inicialização
 function init() {
   loadTasksFromStorage();
   currentFilter = 'all';
@@ -204,4 +211,9 @@ function init() {
   renderTasks();
 }
 
-init();
+// Inicialização após o DOM carregado (recomendado)
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
